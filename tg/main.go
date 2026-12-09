@@ -131,7 +131,7 @@ func (tg *TgClient) Stop() error {
 
 func (tg *TgClient) PublishCommands() {
 	var botCommands []gotgbot.BotCommand
-	for _, def := range commands.All {
+	for _, def := range commands.Registry {
 		botCommand := gotgbot.BotCommand{
 			Command: def.Name,
 			Description: def.Description,

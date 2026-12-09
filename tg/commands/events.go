@@ -11,8 +11,11 @@ import (
 	"d0ctr/bldbr-bot/discord"
 	"d0ctr/bldbr-bot/services"
 	"d0ctr/bldbr-bot/shared"
-	"d0ctr/bldbr-bot/tg/utils"
 )
+
+func init() {
+	registerCommand(Events)
+}
 
 var Events = CommandDefinition{
 	Name: "events",
@@ -72,57 +75,47 @@ func (_events) events(b *gotgbot.Bot, ctx *ext.Context) (err error) {
 	}
 
 	replyingTo := ctx.Message
-	responseBuilder := &strings.Builder{}
 	for _, events := range eventsMap {
-		for i, event := range events {
-			if i == 0 {
-				fmt.Fprintf(responseBuilder, "<b>%s</b>\n", event.Guild.Name)
-			}
-
-			if i > 0 && i % 5 == 0 {
-				if msg, err := replyingTo.Reply(b, responseBuilder.String(), utils.GetDefaultMessageOpts()); err != nil {
-					replyingTo = msg
-				} else {
-					slog.Error("failed to send response", shared.ErrAttr(err))
-				}
-
-				responseBuilder.Reset()
-			} else {
-				fmt.Fprintf(responseBuilder, "<code>› </code><b>%s</b>\n", event.Name)
-				fmt.Fprintf(
-					responseBuilder,
-					"<code>  </code>Начало: <tg-time unix=\"%d\" format=\"Dt\">%s (UTC)</tg-time>\n",
-					event.Start.Unix(),
-					event.Start.Format("January 2, 2006 at 15:04"),
-				)
-
-				if event.End != nil {
-					duration := event.End.Sub(event.Start)
-					var minutes int = int(duration.Minutes())
-					var hours int
-					hours, minutes = minutes / 60, minutes % 60
-
-					fmt.Fprintf(
-						responseBuilder,
-						"<code>  </code>Продолжительность: %02d:%02d\n",
-						hours,
-						minutes,
-					)
-				}
-
-				fmt.Fprint(responseBuilder, "\n")
-			}
+		if len(events) == 0 {
+			continue
 		}
 
+		responseBuilder := &strings.Builder{}
+		fmt.Fprintf(responseBuilder, "<h2>%s</h2>\n<ul>", events[0].Guild.Name)
+		for _, event := range events {
+
+			fmt.Fprintf(responseBuilder, "<li><h3>%s</h3>\n<ul>", event.Name)
+			fmt.Fprintf(
+				responseBuilder,
+				"<li>Начало: <tg-time unix=\"%d\" format=\"Dt\">%s (UTC)</tg-time></li>\n",
+				event.Start.Unix(),
+				event.Start.Format("Jan 2, 2006 at 15:04"),
+			)
+
+			if event.End != nil {
+				duration := event.End.Sub(event.Start)
+				var minutes int = int(duration.Minutes())
+				var hours int
+				hours, minutes = minutes / 60, minutes % 60
+
+				fmt.Fprintf(
+					responseBuilder,
+					"<li>Продолжительность: %02d:%02d</li>\n",
+					hours,
+					minutes,
+				)
+			}
+			fmt.Fprint(responseBuilder, "</ul></li>\n")
+		}
+		fmt.Fprint(responseBuilder, "</ul>\n")
+
 		if text := responseBuilder.String(); text != "" {
-			if msg, err := replyingTo.Reply(b, responseBuilder.String(), utils.GetDefaultMessageOpts()); err != nil {
+			if msg, err := replyingTo.ReplyRichMessage(b, gotgbot.InputRichMessage{Html: text}, nil); err != nil {
 				slog.Error("failed to send response", shared.ErrAttr(err))
 			} else {
 				replyingTo = msg
 			}
 		}
-
-		responseBuilder.Reset()
 	}
 
 	return nil

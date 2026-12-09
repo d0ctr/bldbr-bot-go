@@ -17,17 +17,10 @@ type CommandDefinition struct {
 	Response handlers.Response
 }
 
-var All = func() map[string]CommandDefinition {
-	allA := []CommandDefinition{Ping, Ahegao, Urban, Get, Set, Lst, Voice, Answer, Model, Events, Info, Imagine}
-
-	allM := make(map[string]CommandDefinition, len(allA))
-	
-	for _, def := range allA {
-		allM[def.Name] = def
-	}
-
-	return allM
-}()
+var Registry = make(map[string]CommandDefinition);
+func registerCommand(definition CommandDefinition) {
+	Registry[definition.Name] = definition
+}
 
 var sendErrorMsg = utils.SendErrorMsg
 var withAction = utils.WithAction

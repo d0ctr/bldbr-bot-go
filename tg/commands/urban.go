@@ -21,6 +21,10 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Urban)
+}
+
 var Urban = CommandDefinition{
 	Name: "urban",
 	Description: "{запрос?} получить определение из Urban Dictionary",

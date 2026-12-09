@@ -13,6 +13,10 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Ahegao)
+}
+
 var Ahegao = CommandDefinition{
 	Name: "ahegao",
 	Description: "рандомное ахегао",

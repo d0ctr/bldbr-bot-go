@@ -10,6 +10,9 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Model)
+}
 
 var Model = CommandDefinition{
 	Name: "model",

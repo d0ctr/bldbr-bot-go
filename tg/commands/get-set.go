@@ -14,6 +14,12 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Get)
+	registerCommand(Set)
+	registerCommand(Lst)
+}
+
 var Get = CommandDefinition{
 	Name: "get",
 	Description: "{название} вызвать запись из кэша",

@@ -7,6 +7,10 @@ import (
 	"d0ctr/bldbr-bot/llm"
 )
 
+func init() {
+	registerCommand(Answer)
+}
+
 var Answer = CommandDefinition{
 	Name: "answer",
 	Description: "{запрос?} сгенерировать текствой слоп",

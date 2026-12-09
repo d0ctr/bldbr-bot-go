@@ -9,6 +9,10 @@ import (
 	"github.com/PaulSonOfLars/gotgbot/v2/ext"
 )
 
+func init() {
+	registerCommand(Context)
+}
+
 var Context = CommandDefinition{
 	Name: "context",
 	Description: "контекст сообщения или сообщение в виде контекстной ноды",

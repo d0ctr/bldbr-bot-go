@@ -13,6 +13,10 @@ import (
 	"github.com/openai/openai-go/v3"
 )
 
+func init() {
+	registerCommand(Imagine)
+}
+
 var Imagine = CommandDefinition{
 	Name: "imagine",
 	Description: "{текст?} сгенерировать изображение",

@@ -10,6 +10,10 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Info)
+}
+
 var Info = CommandDefinition{
 	Name: "info",
 	Description: "информация о чате",

@@ -14,6 +14,10 @@ import (
 	"d0ctr/bldbr-bot/services"
 )
 
+func init() {
+	registerCommand(Voice)
+}
+
 var Voice = CommandDefinition{
 	Name: "voice",
 	Description: "{текст?} сгенерировать голосовое сообщение из текста или аудио",

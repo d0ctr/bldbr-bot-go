@@ -7,6 +7,10 @@ import (
 	"d0ctr/bldbr-bot/tg/utils"
 )
 
+func init() {
+	registerCommand(Ping)
+}
+
 var Ping = CommandDefinition{
 	Name: "ping",
 	Description: "pong",

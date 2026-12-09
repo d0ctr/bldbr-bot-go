@@ -10,7 +10,7 @@ import (
 
 func Commands() iter.Seq[ext.Handler] {
 	return func(yield func(ext.Handler) bool) {
-		for _, command := range commands.All {
+		for _, command := range commands.Registry {
 			if !yield(handlers.NewCommand(command.Name, command.Response)) {
 				break
 			}
