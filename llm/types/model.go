@@ -29,14 +29,13 @@ func (m Model) Provider() string {
 // predifined list although not exclusive
 
 var MODEL_GPT_5_4_NANO Model = Model{ "gpt-5.4-nano", MODEL_PROVIDER_OPENAI }
-
-var MODEL_GROK_4_3 Model = Model{ "grok-4.3", MODEL_PROVIDER_XAI }
 var MODEL_GROK_4_6 Model = Model{ "grok-4.6", MODEL_PROVIDER_XAI }
+var MODEL_GROK_4_7 Model = Model{ "grok-4.7", MODEL_PROVIDER_XAI }
 
 var models = map[string]Model {
 	MODEL_GPT_5_4_NANO.name: MODEL_GPT_5_4_NANO,
 	MODEL_GROK_4_6.name: MODEL_GROK_4_6,
-	MODEL_GROK_4_3.name: MODEL_GROK_4_3,
+ MODEL_GROK_4_7.name: MODEL_GROK_4_7,
 }
 
 var defModel = MODEL_GPT_5_4_NANO
